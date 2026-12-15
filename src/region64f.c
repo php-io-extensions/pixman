@@ -9,6 +9,10 @@
 
 #include "php.h"
 #include "runtime.h"
+
+/* The whole file is pixman 0.46.0's: an older pixman has no 64-bit float regions to bind. */
+#if PX_PIXMAN_0_46
+
 #include "../stubs/pixman_region64f_arginfo.h"
 
 /* Width and height are C `unsigned int`. */
@@ -438,3 +442,5 @@ void px_region64f_minit(void)
 {
 	zend_register_functions(NULL, ext_functions, NULL, MODULE_PERSISTENT);
 }
+
+#endif

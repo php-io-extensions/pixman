@@ -86,6 +86,7 @@ PHP_VER_ID="$(php -r 'echo PHP_VERSION_ID;')"
 [ "$PHP_VER_ID" -ge 80400 ] || die "PHP >= 8.4 required (found ${PHP_VER_MM})."
 
 command -v cc >/dev/null 2>&1 || die "cc not found — install: apt install build-essential"
+pkg-config --atleast-version=0.42.2 pixman-1 2>/dev/null || die "pixman 0.42.2 or newer not found — install: apt install libpixman-1-dev pkg-config"
 
 PHP_BIN_REAL="$(php -r 'echo PHP_BINARY;' 2>/dev/null)"
 PHP_BIN_DIR="$(dirname "$PHP_BIN_REAL")"
@@ -156,7 +157,7 @@ if ! "$PHP_BIN_REAL" build/gen_stub.php stubs >>"$LOG_FILE" 2>&1; then
     show_failure_logs
     die "gen_stub.php failed. See ${LOG_FILE}."
 fi
-# pixman 0.46.4 is vendored under lib/ and compiled into the module: no system library is needed.
+# The module links the system's pixman, checked above.
 if ! ./configure --enable-pixman "--with-php-config=${RESOLVED_PHP_CONFIG}" >>"$LOG_FILE" 2>&1; then
     show_failure_logs
     die "configure failed. See ${LOG_FILE}."

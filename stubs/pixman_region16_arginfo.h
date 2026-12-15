@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: 912c38aed54ddbf41d6fc033168db46099860403 */
+ * Stub hash: 91913ec50f380b14ff067542343a0f51629171ae */
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_pixman_region_init, 0, 1, IS_VOID, 0)
 	ZEND_ARG_OBJ_INFO(0, region, pixman_region16, 0)
@@ -85,11 +85,15 @@ ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_pixman_region_contains_rectangle
 	ZEND_ARG_OBJ_INFO(0, prect, pixman_box16, 0)
 ZEND_END_ARG_INFO()
 
+#if PX_PIXMAN_0_46
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_pixman_region_empty, 0, 1, _IS_BOOL, 0)
 	ZEND_ARG_OBJ_INFO(0, region, pixman_region16, 0)
 ZEND_END_ARG_INFO()
+#endif
 
-#define arginfo_pixman_region_not_empty arginfo_pixman_region_empty
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_pixman_region_not_empty, 0, 1, _IS_BOOL, 0)
+	ZEND_ARG_OBJ_INFO(0, region, pixman_region16, 0)
+ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_pixman_region_extents, 0, 1, pixman_box16, 0)
 	ZEND_ARG_OBJ_INFO(0, region, pixman_region16, 0)
@@ -109,7 +113,7 @@ ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_pixman_region_equal, 0, 2, _IS_B
 	ZEND_ARG_OBJ_INFO(0, region2, pixman_region16, 0)
 ZEND_END_ARG_INFO()
 
-#define arginfo_pixman_region_selfcheck arginfo_pixman_region_empty
+#define arginfo_pixman_region_selfcheck arginfo_pixman_region_not_empty
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_pixman_region_reset, 0, 2, IS_VOID, 0)
 	ZEND_ARG_OBJ_INFO(0, region, pixman_region16, 0)
@@ -149,7 +153,9 @@ ZEND_FUNCTION(pixman_region_subtract);
 ZEND_FUNCTION(pixman_region_inverse);
 ZEND_FUNCTION(pixman_region_contains_point);
 ZEND_FUNCTION(pixman_region_contains_rectangle);
+#if PX_PIXMAN_0_46
 ZEND_FUNCTION(pixman_region_empty);
+#endif
 ZEND_FUNCTION(pixman_region_not_empty);
 ZEND_FUNCTION(pixman_region_extents);
 ZEND_FUNCTION(pixman_region_n_rects);
@@ -177,7 +183,9 @@ static const zend_function_entry ext_functions[] = {
 	ZEND_FE(pixman_region_inverse, arginfo_pixman_region_inverse)
 	ZEND_FE(pixman_region_contains_point, arginfo_pixman_region_contains_point)
 	ZEND_FE(pixman_region_contains_rectangle, arginfo_pixman_region_contains_rectangle)
+#if PX_PIXMAN_0_46
 	ZEND_FE(pixman_region_empty, arginfo_pixman_region_empty)
+#endif
 	ZEND_FE(pixman_region_not_empty, arginfo_pixman_region_not_empty)
 	ZEND_FE(pixman_region_extents, arginfo_pixman_region_extents)
 	ZEND_FE(pixman_region_n_rects, arginfo_pixman_region_n_rects)

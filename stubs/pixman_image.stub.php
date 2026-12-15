@@ -26,7 +26,9 @@ function pixman_image_set_clip_region(pixman_image $image, ?pixman_region16 $reg
 
 function pixman_image_set_clip_region32(pixman_image $image, ?pixman_region32 $region): bool {}
 
+#if PX_PIXMAN_0_46
 function pixman_image_set_clip_region64f(pixman_image $image, ?pixman_region64f $region): bool {}
+#endif
 
 function pixman_image_set_has_client_clip(pixman_image $image, bool $clien_clip): void {}
 
@@ -77,7 +79,9 @@ function pixman_image_composite(int $op, pixman_image $src, ?pixman_image $mask,
 
 function pixman_image_composite32(int $op, pixman_image $src, ?pixman_image $mask, pixman_image $dest, int $src_x, int $src_y, int $mask_x, int $mask_y, int $dest_x, int $dest_y, int $width, int $height): void {}
 
+#if PX_PIXMAN_0_46
 function pixman_image_composite64f(int $op, pixman_image $src, ?pixman_image $mask, pixman_image $dest, float $src_x, float $src_y, float $mask_x, float $mask_y, float $dest_x, float $dest_y, float $width, float $height): void {}
+#endif
 
 function pixman_disable_out_of_bounds_workaround(): void {}
 

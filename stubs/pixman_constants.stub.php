@@ -452,11 +452,13 @@ const PIXMAN_rgba_float = UNKNOWN;
  */
 const PIXMAN_rgb_float = UNKNOWN;
 
+#if PX_PIXMAN_0_46
 /**
  * @var int
  * @cvalue PIXMAN_a16b16g16r16
  */
 const PIXMAN_a16b16g16r16 = UNKNOWN;
+#endif
 
 /**
  * @var int
@@ -542,11 +544,13 @@ const PIXMAN_a2b10g10r10 = UNKNOWN;
  */
 const PIXMAN_a8r8g8b8_sRGB = UNKNOWN;
 
+#if PX_PIXMAN_0_46
 /**
  * @var int
  * @cvalue PIXMAN_r8g8b8_sRGB
  */
 const PIXMAN_r8g8b8_sRGB = UNKNOWN;
+#endif
 
 /**
  * @var int

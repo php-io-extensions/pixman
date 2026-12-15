@@ -12,16 +12,22 @@ it('composites solid colours with SRC, OVER and ADD', function (): void {
     expect(px_pixels($dst))->toBe([0xff102030, 0xff881018, 0xff112131]);
 });
 
-it('composites through a mask and with composite64f', function (): void {
+it('composites through a mask', function (): void {
     $mask = pixman_image_create_bits(PIXMAN_a8, 2, 1, "\xff\x00\x00\x00", 4);
     $dst = px_argb(2, 1);
     pixman_image_composite32(PIXMAN_OP_SRC, px_solid(0xffffffff), $mask, $dst, 0, 0, 0, 0, 0, 0, 2, 1);
     expect(px_pixels($dst))->toBe([0xffffffff, 0]);
+});
 
+it('composites with composite64f and clips to a region64f, which pixman 0.46.0 added', function (): void {
     $d2 = px_argb(2, 1);
     pixman_image_composite64f(PIXMAN_OP_SRC, px_solid(0xff00ff00), null, $d2, 0, 0, 0, 0, 1, 0, 1, 1);
     expect(px_pixels($d2))->toBe([0, 0xff00ff00]);
-});
+
+    $r64 = new pixman_region64f();
+    pixman_region64f_init_rect($r64, 0, 0, 1, 1);
+    expect(pixman_image_set_clip_region64f($d2, $r64))->toBeTrue();
+})->skip(fn (): bool => pixman_version() < 4600, 'the system pixman is older than 0.46.0, which added these');
 
 it('copies caller bits in and pixel data out', function (): void {
     $bits = pack('V*', 1, 2, 3, 4);
@@ -121,10 +127,7 @@ it('clips the destination to a region', function (): void {
 
     $r16 = new pixman_region16();
     pixman_region_init_rect($r16, 0, 0, 1, 1);
-    $r64 = new pixman_region64f();
-    pixman_region64f_init_rect($r64, 0, 0, 1, 1);
-    expect(pixman_image_set_clip_region($dst, $r16))->toBeTrue()
-        ->and(pixman_image_set_clip_region64f($dst, $r64))->toBeTrue();
+    expect(pixman_image_set_clip_region($dst, $r16))->toBeTrue();
     pixman_image_set_has_client_clip($dst, true);
     pixman_image_set_source_clipping($dst, false);
 });

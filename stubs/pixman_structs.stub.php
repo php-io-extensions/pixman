@@ -85,7 +85,8 @@ final class pixman_box32
     public function __construct(int $x1 = 0, int $y1 = 0, int $x2 = 0, int $y2 = 0) {}
 }
 
-/** struct pixman_box64f */
+#if PX_PIXMAN_0_46
+/** struct pixman_box64f (pixman 0.46.0) */
 final class pixman_box64f
 {
     public float $x1 = 0.0;
@@ -95,6 +96,7 @@ final class pixman_box64f
 
     public function __construct(float $x1 = 0.0, float $y1 = 0.0, float $x2 = 0.0, float $y2 = 0.0) {}
 }
+#endif
 
 /** struct pixman_rectangle16 */
 final class pixman_rectangle16
@@ -220,14 +222,17 @@ final class pixman_region32
 {
 }
 
+#if PX_PIXMAN_0_46
 /**
- * pixman_region64f_t: `new` is uninitialised storage; a pixman_region64f_init* function initialises it.
+ * pixman_region64f_t (pixman 0.46.0): `new` is uninitialised storage; a pixman_region64f_init* function
+ * initialises it.
  * @strict-properties
  * @not-serializable
  */
 final class pixman_region64f
 {
 }
+#endif
 
 /**
  * pixman_glyph_cache_t: from pixman_glyph_cache_create().

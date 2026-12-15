@@ -243,6 +243,7 @@ ZEND_FUNCTION(pixman_region32_contains_rectangle)
 	RETURN_LONG(pixman_region32_contains_rectangle(region, &box));
 }
 
+#if PX_PIXMAN_0_46
 ZEND_FUNCTION(pixman_region32_empty)
 {
 	zval *r;
@@ -253,6 +254,7 @@ ZEND_FUNCTION(pixman_region32_empty)
 	if (!region) RETURN_THROWS();
 	RETURN_BOOL(pixman_region32_empty(region));
 }
+#endif
 
 ZEND_FUNCTION(pixman_region32_not_empty)
 {

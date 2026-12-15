@@ -4,7 +4,7 @@ okf_version: "0.2"
 
 # ext-pixman
 
-1:1 PHP bindings of pixman 0.46.4 (vendored, unchanged), the pixel-manipulation library under cairo and the X server. Version 0.11.0. Linux, macOS. PHP 8.4 NTS + ZTS.
+1:1 PHP bindings of pixman 0.46's API (the system pixman, 0.42.2 or newer), the pixel-manipulation library under cairo and the X server. Version 0.11.0. Linux, macOS. PHP 8.4 NTS + ZTS.
 
 # API
 

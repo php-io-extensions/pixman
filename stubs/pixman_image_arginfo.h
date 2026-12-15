@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: 1872a31d36cfaada49cc749eda7a8bb045d52e40 */
+ * Stub hash: fb55030275e7ad3d64ef7ac5f723a6c2606badef */
 
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_pixman_image_create_solid_fill, 0, 1, pixman_image, 1)
 	ZEND_ARG_OBJ_INFO(0, color, pixman_color, 0)
@@ -66,10 +66,12 @@ ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_pixman_image_set_clip_region32, 
 	ZEND_ARG_OBJ_INFO(0, region, pixman_region32, 1)
 ZEND_END_ARG_INFO()
 
+#if PX_PIXMAN_0_46
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_pixman_image_set_clip_region64f, 0, 2, _IS_BOOL, 0)
 	ZEND_ARG_OBJ_INFO(0, image, pixman_image, 0)
 	ZEND_ARG_OBJ_INFO(0, region, pixman_region64f, 1)
 ZEND_END_ARG_INFO()
+#endif
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_pixman_image_set_has_client_clip, 0, 2, IS_VOID, 0)
 	ZEND_ARG_OBJ_INFO(0, image, pixman_image, 0)
@@ -196,6 +198,7 @@ ZEND_END_ARG_INFO()
 
 #define arginfo_pixman_image_composite32 arginfo_pixman_image_composite
 
+#if PX_PIXMAN_0_46
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_pixman_image_composite64f, 0, 12, IS_VOID, 0)
 	ZEND_ARG_TYPE_INFO(0, op, IS_LONG, 0)
 	ZEND_ARG_OBJ_INFO(0, src, pixman_image, 0)
@@ -210,6 +213,7 @@ ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_pixman_image_composite64f, 0, 12
 	ZEND_ARG_TYPE_INFO(0, width, IS_DOUBLE, 0)
 	ZEND_ARG_TYPE_INFO(0, height, IS_DOUBLE, 0)
 ZEND_END_ARG_INFO()
+#endif
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_pixman_disable_out_of_bounds_workaround, 0, 0, IS_VOID, 0)
 ZEND_END_ARG_INFO()
@@ -258,7 +262,9 @@ ZEND_FUNCTION(pixman_image_set_destroy_function);
 ZEND_FUNCTION(pixman_image_get_destroy_data);
 ZEND_FUNCTION(pixman_image_set_clip_region);
 ZEND_FUNCTION(pixman_image_set_clip_region32);
+#if PX_PIXMAN_0_46
 ZEND_FUNCTION(pixman_image_set_clip_region64f);
+#endif
 ZEND_FUNCTION(pixman_image_set_has_client_clip);
 ZEND_FUNCTION(pixman_image_set_transform);
 ZEND_FUNCTION(pixman_image_set_repeat);
@@ -282,7 +288,9 @@ ZEND_FUNCTION(pixman_image_fill_rectangles);
 ZEND_FUNCTION(pixman_image_fill_boxes);
 ZEND_FUNCTION(pixman_image_composite);
 ZEND_FUNCTION(pixman_image_composite32);
+#if PX_PIXMAN_0_46
 ZEND_FUNCTION(pixman_image_composite64f);
+#endif
 ZEND_FUNCTION(pixman_disable_out_of_bounds_workaround);
 ZEND_FUNCTION(pixman_format_supported_destination);
 ZEND_FUNCTION(pixman_format_supported_source);
@@ -302,7 +310,9 @@ static const zend_function_entry ext_functions[] = {
 	ZEND_FE(pixman_image_get_destroy_data, arginfo_pixman_image_get_destroy_data)
 	ZEND_FE(pixman_image_set_clip_region, arginfo_pixman_image_set_clip_region)
 	ZEND_FE(pixman_image_set_clip_region32, arginfo_pixman_image_set_clip_region32)
+#if PX_PIXMAN_0_46
 	ZEND_FE(pixman_image_set_clip_region64f, arginfo_pixman_image_set_clip_region64f)
+#endif
 	ZEND_FE(pixman_image_set_has_client_clip, arginfo_pixman_image_set_has_client_clip)
 	ZEND_FE(pixman_image_set_transform, arginfo_pixman_image_set_transform)
 	ZEND_FE(pixman_image_set_repeat, arginfo_pixman_image_set_repeat)
@@ -326,7 +336,9 @@ static const zend_function_entry ext_functions[] = {
 	ZEND_FE(pixman_image_fill_boxes, arginfo_pixman_image_fill_boxes)
 	ZEND_FE(pixman_image_composite, arginfo_pixman_image_composite)
 	ZEND_FE(pixman_image_composite32, arginfo_pixman_image_composite32)
+#if PX_PIXMAN_0_46
 	ZEND_FE(pixman_image_composite64f, arginfo_pixman_image_composite64f)
+#endif
 	ZEND_FE(pixman_disable_out_of_bounds_workaround, arginfo_pixman_disable_out_of_bounds_workaround)
 	ZEND_FE(pixman_format_supported_destination, arginfo_pixman_format_supported_destination)
 	ZEND_FE(pixman_format_supported_source, arginfo_pixman_format_supported_source)

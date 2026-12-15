@@ -1,7 +1,7 @@
 {
     "name": "php-io-extensions/pixman",
     "type": "php-ext",
-    "description": "1:1 PHP bindings of pixman 0.46.4, the pixel-manipulation library under cairo and the X server, compiled into the extension",
+    "description": "1:1 PHP bindings of the system's pixman (0.42.2 or newer), the pixel-manipulation library under cairo and the X server",
     "keywords": [
         "pixman",
         "pixels",
@@ -43,7 +43,7 @@
         "configure-options": [
             {
                 "name": "enable-pixman",
-                "description": "Enable the pixman 0.46.4 bindings",
+                "description": "Enable the pixman bindings",
                 "needs-value": false
             }
         ]

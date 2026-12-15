@@ -15,9 +15,12 @@
 zend_class_entry *px_image_ce, *px_region16_ce, *px_region32_ce, *px_region64f_ce, *px_glyph_cache_ce;
 
 static zend_class_entry *px_color_ce, *px_point_fixed_ce, *px_line_fixed_ce, *px_vector_ce, *px_transform_ce,
-	*px_f_vector_ce, *px_f_transform_ce, *px_box16_ce, *px_box32_ce, *px_box64f_ce, *px_rectangle16_ce,
+	*px_f_vector_ce, *px_f_transform_ce, *px_box16_ce, *px_box32_ce, *px_rectangle16_ce,
 	*px_gradient_stop_ce, *px_indexed_ce, *px_glyph_ce, *px_edge_ce, *px_trapezoid_ce, *px_triangle_ce,
 	*px_span_fix_ce, *px_trap_ce;
+#if PX_PIXMAN_0_46
+static zend_class_entry *px_box64f_ce;
+#endif
 
 /* ---- struct tables ---------------------------------------------------- */
 
@@ -53,8 +56,10 @@ DEF(px_box16, "pixman_box16", pixman_box16_t, box16_f, px_box16_ce);
 static const px_field box32_f[] = { F(pixman_box32_t, x1, PX_I32), F(pixman_box32_t, y1, PX_I32), F(pixman_box32_t, x2, PX_I32), F(pixman_box32_t, y2, PX_I32) };
 DEF(px_box32, "pixman_box32", pixman_box32_t, box32_f, px_box32_ce);
 
+#if PX_PIXMAN_0_46
 static const px_field box64f_f[] = { F(pixman_box64f_t, x1, PX_F64), F(pixman_box64f_t, y1, PX_F64), F(pixman_box64f_t, x2, PX_F64), F(pixman_box64f_t, y2, PX_F64) };
 DEF(px_box64f, "pixman_box64f", pixman_box64f_t, box64f_f, px_box64f_ce);
+#endif
 
 static const px_field rectangle16_f[] = { F(pixman_rectangle16_t, x, PX_I16), F(pixman_rectangle16_t, y, PX_I16), F(pixman_rectangle16_t, width, PX_U16), F(pixman_rectangle16_t, height, PX_U16) };
 DEF(px_rectangle16, "pixman_rectangle16", pixman_rectangle16_t, rectangle16_f, px_rectangle16_ce);
@@ -459,7 +464,9 @@ ZEND_METHOD(pixman_f_vector, __construct) { px_struct_construct(&px_f_vector, IN
 ZEND_METHOD(pixman_f_transform, __construct) { px_struct_construct(&px_f_transform, INTERNAL_FUNCTION_PARAM_PASSTHRU); }
 ZEND_METHOD(pixman_box16, __construct) { px_struct_construct(&px_box16, INTERNAL_FUNCTION_PARAM_PASSTHRU); }
 ZEND_METHOD(pixman_box32, __construct) { px_struct_construct(&px_box32, INTERNAL_FUNCTION_PARAM_PASSTHRU); }
+#if PX_PIXMAN_0_46
 ZEND_METHOD(pixman_box64f, __construct) { px_struct_construct(&px_box64f, INTERNAL_FUNCTION_PARAM_PASSTHRU); }
+#endif
 ZEND_METHOD(pixman_rectangle16, __construct) { px_struct_construct(&px_rectangle16, INTERNAL_FUNCTION_PARAM_PASSTHRU); }
 ZEND_METHOD(pixman_gradient_stop, __construct) { px_struct_construct(&px_gradient_stop, INTERNAL_FUNCTION_PARAM_PASSTHRU); }
 ZEND_METHOD(pixman_indexed, __construct) { px_struct_construct(&px_indexed, INTERNAL_FUNCTION_PARAM_PASSTHRU); }
@@ -682,7 +689,10 @@ void px_accessors_set(pixman_image_t *image, px_image_rec *rec)
 
 /* ---- regions ---------------------------------------------------------- */
 
-static zend_object_handlers px_region16_handlers, px_region32_handlers, px_region64f_handlers;
+static zend_object_handlers px_region16_handlers, px_region32_handlers;
+#if PX_PIXMAN_0_46
+static zend_object_handlers px_region64f_handlers;
+#endif
 
 static zend_object *px_region16_create(zend_class_entry *ce)
 {
@@ -704,6 +714,7 @@ static zend_object *px_region32_create(zend_class_entry *ce)
 	return &o->std;
 }
 
+#if PX_PIXMAN_0_46
 static zend_object *px_region64f_create(zend_class_entry *ce)
 {
 	px_region64f_obj *o = zend_object_alloc(sizeof(px_region64f_obj), ce);
@@ -713,6 +724,7 @@ static zend_object *px_region64f_create(zend_class_entry *ce)
 	o->std.handlers = &px_region64f_handlers;
 	return &o->std;
 }
+#endif
 
 static void px_region16_free(zend_object *obj)
 {
@@ -734,6 +746,7 @@ static void px_region32_free(zend_object *obj)
 	zend_object_std_dtor(obj);
 }
 
+#if PX_PIXMAN_0_46
 static void px_region64f_free(zend_object *obj)
 {
 	px_region64f_obj *o = px_region64f_from(obj);
@@ -743,6 +756,7 @@ static void px_region64f_free(zend_object *obj)
 	}
 	zend_object_std_dtor(obj);
 }
+#endif
 
 pixman_region16_t *px_region16_arg(zval *zv, uint32_t arg_num)
 {
@@ -766,6 +780,7 @@ pixman_region32_t *px_region32_arg(zval *zv, uint32_t arg_num)
 	return &o->region;
 }
 
+#if PX_PIXMAN_0_46
 pixman_region64f_t *px_region64f_arg(zval *zv, uint32_t arg_num)
 {
 	if (!zv || Z_TYPE_P(zv) != IS_OBJECT) return NULL;
@@ -776,6 +791,7 @@ pixman_region64f_t *px_region64f_arg(zval *zv, uint32_t arg_num)
 	}
 	return &o->region;
 }
+#endif
 
 pixman_region16_t *px_region16_for_init(zval *zv)
 {
@@ -793,6 +809,7 @@ pixman_region32_t *px_region32_for_init(zval *zv)
 	return &o->region;
 }
 
+#if PX_PIXMAN_0_46
 pixman_region64f_t *px_region64f_for_init(zval *zv)
 {
 	px_region64f_obj *o = px_region64f_from(Z_OBJ_P(zv));
@@ -800,6 +817,7 @@ pixman_region64f_t *px_region64f_for_init(zval *zv)
 	o->initialised = true;
 	return &o->region;
 }
+#endif
 
 /* ---- glyph caches ----------------------------------------------------- */
 
@@ -898,7 +916,9 @@ void px_runtime_minit(int module_number)
 	px_f_transform_ce = register_class_pixman_f_transform();
 	px_box16_ce = register_class_pixman_box16();
 	px_box32_ce = register_class_pixman_box32();
+#if PX_PIXMAN_0_46
 	px_box64f_ce = register_class_pixman_box64f();
+#endif
 	px_rectangle16_ce = register_class_pixman_rectangle16();
 	px_gradient_stop_ce = register_class_pixman_gradient_stop();
 	px_indexed_ce = register_class_pixman_indexed();
@@ -931,12 +951,14 @@ void px_runtime_minit(int module_number)
 	px_region32_handlers.free_obj = px_region32_free;
 	px_region32_handlers.clone_obj = NULL;
 
+#if PX_PIXMAN_0_46
 	px_region64f_ce = register_class_pixman_region64f();
 	px_region64f_ce->create_object = px_region64f_create;
 	memcpy(&px_region64f_handlers, zend_get_std_object_handlers(), sizeof(zend_object_handlers));
 	px_region64f_handlers.offset = XtOffsetOf(px_region64f_obj, std);
 	px_region64f_handlers.free_obj = px_region64f_free;
 	px_region64f_handlers.clone_obj = NULL;
+#endif
 
 	px_glyph_cache_ce = register_class_pixman_glyph_cache();
 	px_glyph_cache_ce->create_object = px_glyph_cache_create_obj;

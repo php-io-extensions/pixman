@@ -311,6 +311,7 @@ ZEND_FUNCTION(pixman_image_set_clip_region32)
 	RETURN_BOOL(pixman_image_set_clip_region32(image, region));
 }
 
+#if PX_PIXMAN_0_46
 ZEND_FUNCTION(pixman_image_set_clip_region64f)
 {
 	zval *i, *r;
@@ -324,6 +325,7 @@ ZEND_FUNCTION(pixman_image_set_clip_region64f)
 	if (EG(exception)) RETURN_THROWS();
 	RETURN_BOOL(pixman_image_set_clip_region64f(image, region));
 }
+#endif
 
 ZEND_FUNCTION(pixman_image_set_has_client_clip)
 {
@@ -790,6 +792,7 @@ ZEND_FUNCTION(pixman_image_composite32)
 		(int32_t) dx, (int32_t) dy, (int32_t) w, (int32_t) h);
 }
 
+#if PX_PIXMAN_0_46
 ZEND_FUNCTION(pixman_image_composite64f)
 {
 	zend_long op;
@@ -813,6 +816,7 @@ ZEND_FUNCTION(pixman_image_composite64f)
 	if (!op_ok(op, 1) || !composite_images(s, m, d, &src, &mask, &dest)) RETURN_THROWS();
 	pixman_image_composite64f((pixman_op_t) op, src, mask, dest, sx, sy, mx, my, dx, dy, w, h);
 }
+#endif
 
 ZEND_FUNCTION(pixman_disable_out_of_bounds_workaround)
 {

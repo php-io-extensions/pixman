@@ -41,6 +41,6 @@ it('registers the enum and fixed-point constants', function (): void {
     expect(PIXMAN_OP_OVER)->toBe(3)
         ->and(PIXMAN_a8r8g8b8)->toBe(0x20028888)
         ->and(pixman_fixed_1)->toBe(65536)
-        ->and(PIXMAN_VERSION_STRING)->toBe('0.46.4')
+        ->and(PIXMAN_VERSION_STRING)->toBe(pixman_version_string())
         ->and(PIXMAN_REGION_PART)->toBe(2);
 });

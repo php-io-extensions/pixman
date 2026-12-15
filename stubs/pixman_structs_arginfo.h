@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: 83f5b8420aa9091f2967ed67484f0ee44c29eda5 */
+ * Stub hash: d670600dfa473efff45b41e2feaef58ef6c3632d */
 
 ZEND_BEGIN_ARG_INFO_EX(arginfo_class_pixman_color___construct, 0, 0, 0)
 	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, red, IS_LONG, 0, "0")
@@ -43,12 +43,14 @@ ZEND_END_ARG_INFO()
 
 #define arginfo_class_pixman_box32___construct arginfo_class_pixman_box16___construct
 
+#if PX_PIXMAN_0_46
 ZEND_BEGIN_ARG_INFO_EX(arginfo_class_pixman_box64f___construct, 0, 0, 0)
 	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, x1, IS_DOUBLE, 0, "0.0")
 	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, y1, IS_DOUBLE, 0, "0.0")
 	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, x2, IS_DOUBLE, 0, "0.0")
 	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, y2, IS_DOUBLE, 0, "0.0")
 ZEND_END_ARG_INFO()
+#endif
 
 ZEND_BEGIN_ARG_INFO_EX(arginfo_class_pixman_rectangle16___construct, 0, 0, 0)
 	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, x, IS_LONG, 0, "0")
@@ -120,7 +122,9 @@ ZEND_METHOD(pixman_f_vector, __construct);
 ZEND_METHOD(pixman_f_transform, __construct);
 ZEND_METHOD(pixman_box16, __construct);
 ZEND_METHOD(pixman_box32, __construct);
+#if PX_PIXMAN_0_46
 ZEND_METHOD(pixman_box64f, __construct);
+#endif
 ZEND_METHOD(pixman_rectangle16, __construct);
 ZEND_METHOD(pixman_gradient_stop, __construct);
 ZEND_METHOD(pixman_indexed, __construct);
@@ -176,10 +180,12 @@ static const zend_function_entry class_pixman_box32_methods[] = {
 	ZEND_FE_END
 };
 
+#if PX_PIXMAN_0_46
 static const zend_function_entry class_pixman_box64f_methods[] = {
 	ZEND_ME(pixman_box64f, __construct, arginfo_class_pixman_box64f___construct, ZEND_ACC_PUBLIC)
 	ZEND_FE_END
 };
+#endif
 
 static const zend_function_entry class_pixman_rectangle16_methods[] = {
 	ZEND_ME(pixman_rectangle16, __construct, arginfo_class_pixman_rectangle16___construct, ZEND_ACC_PUBLIC)
@@ -438,6 +444,7 @@ static zend_class_entry *register_class_pixman_box32(void)
 	return class_entry;
 }
 
+#if PX_PIXMAN_0_46
 static zend_class_entry *register_class_pixman_box64f(void)
 {
 	zend_class_entry ce, *class_entry;
@@ -471,6 +478,7 @@ static zend_class_entry *register_class_pixman_box64f(void)
 
 	return class_entry;
 }
+#endif
 
 static zend_class_entry *register_class_pixman_rectangle16(void)
 {
@@ -804,6 +812,7 @@ static zend_class_entry *register_class_pixman_region32(void)
 	return class_entry;
 }
 
+#if PX_PIXMAN_0_46
 static zend_class_entry *register_class_pixman_region64f(void)
 {
 	zend_class_entry ce, *class_entry;
@@ -813,6 +822,7 @@ static zend_class_entry *register_class_pixman_region64f(void)
 
 	return class_entry;
 }
+#endif
 
 static zend_class_entry *register_class_pixman_glyph_cache(void)
 {

@@ -14,7 +14,7 @@
 set -Eeuo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-SOURCES=(config.m4 php_pixman.h src stubs lib)
+SOURCES=(config.m4 php_pixman.h src stubs)
 INI_NAME="30-pixman.ini"
 
 die() { printf '✖ %s\n' "$*" >&2; exit 1; }

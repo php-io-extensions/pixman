@@ -2,7 +2,7 @@
 
 <h1>ext-pixman</h1>
 
-<h3>pixman 0.46.4 bound 1:1 into PHP 8.4+, with the library compiled in</h3>
+<h3>pixman 0.46 bound 1:1 into PHP 8.4+, linking the system pixman</h3>
 
 
 [![CI](https://img.shields.io/github/actions/workflow/status/php-io-extensions/pixman/ci.yml?style=flat-square&label=CI)](https://github.com/php-io-extensions/pixman/actions/workflows/ci.yml)
@@ -18,7 +18,7 @@ Drawing a UI or a game in software comes down to pixels: compositing one image o
 
 <b>pixman</b> does it for cairo and the X server: Porter-Duff and blend-mode compositing over masks, affine and projective transforms with nearest, bilinear and convolution filters, linear, radial and conical gradients, regions, glyph caches, and trapezoid and triangle rasterisation, with SSE2 and NEON paths.
 
-<b>The only problem?</b> PHP can't reach it. This extension binds every public function of `pixman.h` one to one under the C names, with pixman compiled into the module from an unchanged copy of the upstream tag, so there is nothing to install from the system. Structs are typed classes, images, regions and glyph caches are objects, pixels cross as strings, and every argument pixman would trust blindly is checked first. No defaults, no composites, no opinions: what pixman documents is what you call.
+<b>The only problem?</b> PHP can't reach it. This extension binds every public function of `pixman.h` one to one under the C names, linking the system pixman, 0.42.2 or newer; what pixman added in 0.46 is there when the system pixman has it. Structs are typed classes, images, regions and glyph caches are objects, pixels cross as strings, and every argument pixman would trust blindly is checked first. No defaults, no composites, no opinions: what pixman documents is what you call.
 
 ## Basic usage
 
@@ -47,15 +47,16 @@ echo pixman_region32_n_rects($u), "\n"; // 3
 ## Requirements
 
 - PHP 8.4 or newer, NTS or ZTS, with `phpize` and `php-config`.
-- A C compiler (the AArch64 build also assembles pixman's NEON `.S` files).
-- No system libraries.
+- A C compiler and `pkg-config`.
+- pixman 0.42.2 or newer, with its development files.
 
 ```bash
 # Debian, Ubuntu, Raspberry Pi OS
-sudo apt install build-essential php8.4-dev
+sudo apt install build-essential php8.4-dev pkg-config libpixman-1-dev
 
 # macOS: Xcode Command Line Tools, and Homebrew's PHP ships phpize and php-config
 xcode-select --install
+brew install pkg-config pixman
 ```
 
 ## Installation
@@ -98,9 +99,9 @@ $ php --ri pixman
 pixman
 
 pixman support => enabled
-Version => 0.11.x
-pixman version => 0.46.4
-pixman commit => 9cc163c9da0fb4da430641715313d95a6ec466d9
+Version => 0.11.0
+pixman headers => 0.46.4
+pixman library => 0.46.4
 ```
 
 ## API
@@ -139,4 +140,4 @@ See [SECURITY.md](SECURITY.md).
 
 ## License
 
-MIT for this extension. pixman is under its own MIT-style licence, [lib/pixman/COPYING](lib/pixman/COPYING).
+MIT for this extension. pixman, linked from the system, is under its own MIT-style licence.

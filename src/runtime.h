@@ -9,6 +9,10 @@
 #include "php.h"
 #include "pixman.h"
 
+/* What pixman 0.42.2 lacks and 0.46.0 has: the 64-bit float regions, pixman_region_empty,
+ * pixman_region32_empty and the PIXMAN_a16b16g16r16 and PIXMAN_r8g8b8_sRGB formats. */
+#define PX_PIXMAN_0_46 (PIXMAN_VERSION >= PIXMAN_VERSION_ENCODE(0, 46, 0))
+
 /* ---- value structs ---------------------------------------------------- */
 
 typedef enum {
@@ -42,9 +46,12 @@ struct px_struct {
 };
 
 extern const px_struct px_color, px_point_fixed, px_line_fixed, px_vector, px_transform,
-	px_f_vector, px_f_transform, px_box16, px_box32, px_box64f, px_rectangle16,
+	px_f_vector, px_f_transform, px_box16, px_box32, px_rectangle16,
 	px_gradient_stop, px_indexed, px_glyph, px_edge, px_trapezoid, px_triangle,
 	px_span_fix, px_trap;
+#if PX_PIXMAN_0_46
+extern const px_struct px_box64f;
+#endif
 
 /* Fills `out` from the object's properties; false (ValueError thrown) on a bad value. */
 bool px_struct_read(const px_struct *def, zend_object *obj, void *out);
@@ -78,11 +85,13 @@ typedef struct {
 	zend_object std;
 } px_region32_obj;
 
+#if PX_PIXMAN_0_46
 typedef struct {
 	pixman_region64f_t region;
 	bool initialised;
 	zend_object std;
 } px_region64f_obj;
+#endif
 
 typedef struct {
 	pixman_glyph_cache_t *cache; /* NULL once destroyed */
@@ -96,7 +105,9 @@ extern zend_class_entry *px_image_ce, *px_region16_ce, *px_region32_ce, *px_regi
 static inline px_image_obj *px_image_from(zend_object *o) { return (px_image_obj *) ((char *) o - XtOffsetOf(px_image_obj, std)); }
 static inline px_region16_obj *px_region16_from(zend_object *o) { return (px_region16_obj *) ((char *) o - XtOffsetOf(px_region16_obj, std)); }
 static inline px_region32_obj *px_region32_from(zend_object *o) { return (px_region32_obj *) ((char *) o - XtOffsetOf(px_region32_obj, std)); }
+#if PX_PIXMAN_0_46
 static inline px_region64f_obj *px_region64f_from(zend_object *o) { return (px_region64f_obj *) ((char *) o - XtOffsetOf(px_region64f_obj, std)); }
+#endif
 static inline px_glyph_cache_obj *px_glyph_cache_from(zend_object *o) { return (px_glyph_cache_obj *) ((char *) o - XtOffsetOf(px_glyph_cache_obj, std)); }
 
 /* The live pixman image of an argument, or NULL with ValueError thrown (released). A null zval gives NULL without error. */
@@ -109,11 +120,15 @@ pixman_image_t *px_image_adopt(pixman_image_t *image, void *bits);
 /* Initialised regions only: NULL with ValueError thrown otherwise. */
 pixman_region16_t *px_region16_arg(zval *zv, uint32_t arg_num);
 pixman_region32_t *px_region32_arg(zval *zv, uint32_t arg_num);
+#if PX_PIXMAN_0_46
 pixman_region64f_t *px_region64f_arg(zval *zv, uint32_t arg_num);
+#endif
 /* The storage of a region an init function is about to initialise: released first if it was initialised. */
 pixman_region16_t *px_region16_for_init(zval *zv);
 pixman_region32_t *px_region32_for_init(zval *zv);
+#if PX_PIXMAN_0_46
 pixman_region64f_t *px_region64f_for_init(zval *zv);
+#endif
 
 /* A live glyph cache, or NULL with ValueError thrown. */
 px_glyph_cache_obj *px_glyph_cache_arg(zval *zv, uint32_t arg_num);

@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: 72f43045cf62772a1ff6a0448ed147793360806f */
+ * Stub hash: de8b8f938b40a24912acf3d63bfd4e6b5f92b5bc */
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_pixman_region32_init, 0, 1, IS_VOID, 0)
 	ZEND_ARG_OBJ_INFO(0, region, pixman_region32, 0)
@@ -85,11 +85,15 @@ ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_pixman_region32_contains_rectang
 	ZEND_ARG_OBJ_INFO(0, prect, pixman_box32, 0)
 ZEND_END_ARG_INFO()
 
+#if PX_PIXMAN_0_46
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_pixman_region32_empty, 0, 1, _IS_BOOL, 0)
 	ZEND_ARG_OBJ_INFO(0, region, pixman_region32, 0)
 ZEND_END_ARG_INFO()
+#endif
 
-#define arginfo_pixman_region32_not_empty arginfo_pixman_region32_empty
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_pixman_region32_not_empty, 0, 1, _IS_BOOL, 0)
+	ZEND_ARG_OBJ_INFO(0, region, pixman_region32, 0)
+ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_pixman_region32_extents, 0, 1, pixman_box32, 0)
 	ZEND_ARG_OBJ_INFO(0, region, pixman_region32, 0)
@@ -109,7 +113,7 @@ ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_pixman_region32_equal, 0, 2, _IS
 	ZEND_ARG_OBJ_INFO(0, region2, pixman_region32, 0)
 ZEND_END_ARG_INFO()
 
-#define arginfo_pixman_region32_selfcheck arginfo_pixman_region32_empty
+#define arginfo_pixman_region32_selfcheck arginfo_pixman_region32_not_empty
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_pixman_region32_reset, 0, 2, IS_VOID, 0)
 	ZEND_ARG_OBJ_INFO(0, region, pixman_region32, 0)
@@ -134,7 +138,9 @@ ZEND_FUNCTION(pixman_region32_subtract);
 ZEND_FUNCTION(pixman_region32_inverse);
 ZEND_FUNCTION(pixman_region32_contains_point);
 ZEND_FUNCTION(pixman_region32_contains_rectangle);
+#if PX_PIXMAN_0_46
 ZEND_FUNCTION(pixman_region32_empty);
+#endif
 ZEND_FUNCTION(pixman_region32_not_empty);
 ZEND_FUNCTION(pixman_region32_extents);
 ZEND_FUNCTION(pixman_region32_n_rects);
@@ -161,7 +167,9 @@ static const zend_function_entry ext_functions[] = {
 	ZEND_FE(pixman_region32_inverse, arginfo_pixman_region32_inverse)
 	ZEND_FE(pixman_region32_contains_point, arginfo_pixman_region32_contains_point)
 	ZEND_FE(pixman_region32_contains_rectangle, arginfo_pixman_region32_contains_rectangle)
+#if PX_PIXMAN_0_46
 	ZEND_FE(pixman_region32_empty, arginfo_pixman_region32_empty)
+#endif
 	ZEND_FE(pixman_region32_not_empty, arginfo_pixman_region32_not_empty)
 	ZEND_FE(pixman_region32_extents, arginfo_pixman_region32_extents)
 	ZEND_FE(pixman_region32_n_rects, arginfo_pixman_region32_n_rects)

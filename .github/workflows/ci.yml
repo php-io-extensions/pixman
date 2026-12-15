@@ -27,8 +27,12 @@ jobs:
         env:
           phpts: ${{ matrix.ts == 'zts' && 'ts' || 'nts' }}
 
+      - name: Install pixman
+        run: |
+          if [ "$RUNNER_OS" = "macOS" ]; then brew install pixman pkg-config; else sudo apt-get update && sudo apt-get install -y libpixman-1-dev pkg-config; fi
+
       - name: Build
-        # pixman 0.46.4 is vendored under lib/pixman/ and compiled into the module.
+        # The module links the system's pixman: 0.42.2 or newer.
         run: |
           phpize
           ./configure --enable-pixman

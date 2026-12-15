@@ -1,5 +1,7 @@
 # Log
 
+* **2026-12-13**: the vendored copy is gone; `config.m4` links the system pixman, `pixman-1 >= 0.42.2` (gamingpc's) through pkg-config. The 0.46 functions and the two 0.46 formats sit under `PX_PIXMAN_0_46`. The symbol-export limit and `PHP_PIXMAN_UPSTREAM_COMMIT` went with the copy. Pest: 48 passed on the Mac (0.46.4), 46 passed and 2 skipped on gamingpc (0.42.2).
+
 ## 2026-11-13
 
 * **Built**: pixman 0.46.4 vendored (SSE2 / A64 NEON), 178 functions + `pixman_image_get_data_address`. Suite green on Homebrew PHP 8.4.27 NTS and ZTS.

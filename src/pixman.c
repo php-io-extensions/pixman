@@ -1,6 +1,7 @@
 /*
- * pixman: 1:1 bindings of pixman 0.46.4. The library is compiled into this
- * extension. Function, struct and constant names stay the C names.
+ * pixman: 1:1 bindings of the system's pixman, 0.42.2 or newer; what 0.46.0 added is
+ * registered when the pixman built against has it. Function, struct and constant
+ * names stay the C names.
  */
 
 #ifdef HAVE_CONFIG_H
@@ -45,7 +46,9 @@ static PHP_MINIT_FUNCTION(pixman)
 	px_transform_minit();
 	px_region16_minit();
 	px_region32_minit();
+#if PX_PIXMAN_0_46
 	px_region64f_minit();
+#endif
 	px_image_minit();
 	px_glyph_minit();
 	px_trap_minit();
@@ -63,8 +66,8 @@ static PHP_MINFO_FUNCTION(pixman)
 	php_info_print_table_start();
 	php_info_print_table_header(2, "pixman support", "enabled");
 	php_info_print_table_row(2, "Version", PHP_PIXMAN_VERSION);
-	php_info_print_table_row(2, "pixman version", pixman_version_string());
-	php_info_print_table_row(2, "pixman commit", PHP_PIXMAN_UPSTREAM_COMMIT);
+	php_info_print_table_row(2, "pixman headers", PIXMAN_VERSION_STRING);
+	php_info_print_table_row(2, "pixman library", pixman_version_string());
 	php_info_print_table_end();
 }
 
