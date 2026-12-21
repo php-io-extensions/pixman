@@ -175,7 +175,7 @@ static bool px_field_read(const px_struct *def, const px_field *f, zval *v, char
 			*(int32_t *) p = (int32_t) l;
 			return true;
 		case PX_U32:
-			if (!px_long_in(def, f, v, 0, UINT32_MAX, &l)) return false;
+			if (!px_long_in(def, f, v, PX_WORD_MIN, PX_WORD_MAX, &l)) return false;
 			*(uint32_t *) p = (uint32_t) l;
 			return true;
 		case PX_PTR:
@@ -204,8 +204,10 @@ static bool px_field_read(const px_struct *def, const px_field *f, zval *v, char
 				zval *e = vals[i];
 				ZVAL_DEREF(e);
 				bool u = f->kind == PX_U32_ARR;
-				if (Z_TYPE_P(e) != IS_LONG || Z_LVAL_P(e) < (u ? 0 : INT32_MIN) || Z_LVAL_P(e) > (u ? UINT32_MAX : INT32_MAX)) {
-					zend_value_error("%s::$%s[%u] must be an int between %s", def->name, f->name, i, u ? "0 and 4294967295" : "-2147483648 and 2147483647");
+				zend_long min = u ? PX_WORD_MIN : INT32_MIN;
+				zend_long max = u ? PX_WORD_MAX : INT32_MAX;
+				if (Z_TYPE_P(e) != IS_LONG || Z_LVAL_P(e) < min || Z_LVAL_P(e) > max) {
+					zend_value_error("%s::$%s[%u] must be an int between " ZEND_LONG_FMT " and " ZEND_LONG_FMT, def->name, f->name, i, min, max);
 					return false;
 				}
 				if (u) ((uint32_t *) p)[i] = (uint32_t) Z_LVAL_P(e);
@@ -932,7 +934,7 @@ void px_runtime_minit(int module_number)
 	px_image_ce = register_class_pixman_image();
 	px_image_ce->create_object = px_image_create;
 	memcpy(&px_image_handlers, zend_get_std_object_handlers(), sizeof(zend_object_handlers));
-	px_image_handlers.offset = XtOffsetOf(px_image_obj, std);
+	px_image_handlers.offset = offsetof(px_image_obj, std);
 	px_image_handlers.free_obj = px_image_free;
 	px_image_handlers.clone_obj = NULL;
 	px_image_handlers.get_constructor = px_no_constructor;
@@ -940,14 +942,14 @@ void px_runtime_minit(int module_number)
 	px_region16_ce = register_class_pixman_region16();
 	px_region16_ce->create_object = px_region16_create;
 	memcpy(&px_region16_handlers, zend_get_std_object_handlers(), sizeof(zend_object_handlers));
-	px_region16_handlers.offset = XtOffsetOf(px_region16_obj, std);
+	px_region16_handlers.offset = offsetof(px_region16_obj, std);
 	px_region16_handlers.free_obj = px_region16_free;
 	px_region16_handlers.clone_obj = NULL;
 
 	px_region32_ce = register_class_pixman_region32();
 	px_region32_ce->create_object = px_region32_create;
 	memcpy(&px_region32_handlers, zend_get_std_object_handlers(), sizeof(zend_object_handlers));
-	px_region32_handlers.offset = XtOffsetOf(px_region32_obj, std);
+	px_region32_handlers.offset = offsetof(px_region32_obj, std);
 	px_region32_handlers.free_obj = px_region32_free;
 	px_region32_handlers.clone_obj = NULL;
 
@@ -955,7 +957,7 @@ void px_runtime_minit(int module_number)
 	px_region64f_ce = register_class_pixman_region64f();
 	px_region64f_ce->create_object = px_region64f_create;
 	memcpy(&px_region64f_handlers, zend_get_std_object_handlers(), sizeof(zend_object_handlers));
-	px_region64f_handlers.offset = XtOffsetOf(px_region64f_obj, std);
+	px_region64f_handlers.offset = offsetof(px_region64f_obj, std);
 	px_region64f_handlers.free_obj = px_region64f_free;
 	px_region64f_handlers.clone_obj = NULL;
 #endif
@@ -963,7 +965,7 @@ void px_runtime_minit(int module_number)
 	px_glyph_cache_ce = register_class_pixman_glyph_cache();
 	px_glyph_cache_ce->create_object = px_glyph_cache_create_obj;
 	memcpy(&px_glyph_cache_handlers, zend_get_std_object_handlers(), sizeof(zend_object_handlers));
-	px_glyph_cache_handlers.offset = XtOffsetOf(px_glyph_cache_obj, std);
+	px_glyph_cache_handlers.offset = offsetof(px_glyph_cache_obj, std);
 	px_glyph_cache_handlers.free_obj = px_glyph_cache_free;
 	px_glyph_cache_handlers.clone_obj = NULL;
 	px_glyph_cache_handlers.get_constructor = px_no_constructor;

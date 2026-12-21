@@ -24,12 +24,12 @@ it('inserts, looks up and composites glyphs', function (): void {
         ->and(pixman_glyph_get_mask_format($cache, 1, $glyphs))->toBe(PIXMAN_a8);
 
     $dst = px_argb(4, 2);
-    pixman_composite_glyphs_no_mask(PIXMAN_OP_SRC, px_solid(0xffffffff), $dst, 0, 0, 0, 0, $cache, 1, $glyphs);
-    expect(px_pixels($dst))->toBe([0, 0xffffffff, 0xffffffff, 0, 0, 0xffffffff, 0xffffffff, 0]);
+    pixman_composite_glyphs_no_mask(PIXMAN_OP_SRC, px_solid(px_word('ffffffff')), $dst, 0, 0, 0, 0, $cache, 1, $glyphs);
+    expect(px_pixels($dst))->toBe([0, px_word('ffffffff'), px_word('ffffffff'), 0, 0, px_word('ffffffff'), px_word('ffffffff'), 0]);
 
     $dst2 = px_argb(4, 2);
-    pixman_composite_glyphs(PIXMAN_OP_OVER, px_solid(0xff0000ff), $dst2, PIXMAN_a8, 0, 0, 0, 0, 0, 0, 4, 2, $cache, 1, $glyphs);
-    expect(px_pixels($dst2)[1])->toBe(0xff0000ff);
+    pixman_composite_glyphs(PIXMAN_OP_OVER, px_solid(px_word('ff0000ff')), $dst2, PIXMAN_a8, 0, 0, 0, 0, 0, 0, 4, 2, $cache, 1, $glyphs);
+    expect(px_pixels($dst2)[1])->toBe(px_word('ff0000ff'));
 });
 
 it('rejects glyph handles the cache does not hold', function (): void {

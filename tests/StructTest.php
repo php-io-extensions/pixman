@@ -25,10 +25,10 @@ it('rejects values outside the C field', function (): void {
 });
 
 it('checks a struct again when a function reads it', function (): void {
-    $box = new pixman_box32();
+    $box = new pixman_box16();
     $box->x1 = PHP_INT_MAX;
-    $r = new pixman_region32();
-    expect(fn () => pixman_region32_init_with_extents($r, $box))->toThrow(ValueError::class, 'pixman_box32::$x1');
+    $r = new pixman_region16();
+    expect(fn () => pixman_region_init_with_extents($r, $box))->toThrow(ValueError::class, 'pixman_box16::$x1');
 });
 
 it('refuses to construct or clone handles', function (): void {

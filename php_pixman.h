@@ -4,7 +4,7 @@
 extern zend_module_entry pixman_module_entry;
 #define phpext_pixman_ptr &pixman_module_entry
 
-#define PHP_PIXMAN_VERSION "0.11.0"
+#define PHP_PIXMAN_VERSION "0.12.0"
 
 
 #if defined(ZTS) && defined(COMPILE_DL_PIXMAN)

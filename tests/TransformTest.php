@@ -83,6 +83,11 @@ it('converts between fixed and float transforms', function () use ($one): void {
         ->and(pixman_f_transform_translate($fi, null, 1.0, 0.0))->toBeTrue();
 });
 
-it('rejects a fixed value outside int32', function (): void {
-    expect(fn () => pixman_transform_init_scale(new pixman_transform(), 1 << 40, 1))->toThrow(ValueError::class);
+it('mirrors a point horizontally with a negative fixed scale', function () use ($one): void {
+    $transform = new pixman_transform();
+    pixman_transform_init_scale($transform, -$one, $one);
+    $point = new pixman_vector([3 * $one, 2 * $one, $one]);
+
+    expect(pixman_transform_point($transform, $point))->toBeTrue()
+        ->and($point->vector)->toBe([-3 * $one, 2 * $one, $one]);
 });

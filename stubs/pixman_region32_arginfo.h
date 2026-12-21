@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: de8b8f938b40a24912acf3d63bfd4e6b5f92b5bc */
+ * Stub hash: 566e6b065b174094cacedcd37d01c66e879d43f8 */
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_pixman_region32_init, 0, 1, IS_VOID, 0)
 	ZEND_ARG_OBJ_INFO(0, region, pixman_region32, 0)
@@ -85,7 +85,7 @@ ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_pixman_region32_contains_rectang
 	ZEND_ARG_OBJ_INFO(0, prect, pixman_box32, 0)
 ZEND_END_ARG_INFO()
 
-#if PX_PIXMAN_0_46
+#if PX_PIXMAN_0_44
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_pixman_region32_empty, 0, 1, _IS_BOOL, 0)
 	ZEND_ARG_OBJ_INFO(0, region, pixman_region32, 0)
 ZEND_END_ARG_INFO()
@@ -138,7 +138,7 @@ ZEND_FUNCTION(pixman_region32_subtract);
 ZEND_FUNCTION(pixman_region32_inverse);
 ZEND_FUNCTION(pixman_region32_contains_point);
 ZEND_FUNCTION(pixman_region32_contains_rectangle);
-#if PX_PIXMAN_0_46
+#if PX_PIXMAN_0_44
 ZEND_FUNCTION(pixman_region32_empty);
 #endif
 ZEND_FUNCTION(pixman_region32_not_empty);
@@ -167,7 +167,7 @@ static const zend_function_entry ext_functions[] = {
 	ZEND_FE(pixman_region32_inverse, arginfo_pixman_region32_inverse)
 	ZEND_FE(pixman_region32_contains_point, arginfo_pixman_region32_contains_point)
 	ZEND_FE(pixman_region32_contains_rectangle, arginfo_pixman_region32_contains_rectangle)
-#if PX_PIXMAN_0_46
+#if PX_PIXMAN_0_44
 	ZEND_FE(pixman_region32_empty, arginfo_pixman_region32_empty)
 #endif
 	ZEND_FE(pixman_region32_not_empty, arginfo_pixman_region32_not_empty)

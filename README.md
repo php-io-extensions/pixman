@@ -44,7 +44,18 @@ pixman_region32_union($u, $a, $b);
 echo pixman_region32_n_rects($u), "\n"; // 3
 ```
 
-## Requirements
+## Prebuilt packages
+
+After adding the [APT repository](https://github.com/php-io-extensions/apt#install) or [Homebrew tap](https://github.com/php-io-extensions/homebrew-tap#install), choose the package matching your PHP. Both package managers install the system pixman library automatically.
+
+```bash
+sudo apt install php8.4-pixman
+brew install php-io-extensions/tap/php8.4-pixman
+```
+
+Use `php8.4-zts-pixman` for thread-safe PHP. Replace `8.4` with `8.5` or `8.6` as needed.
+
+## Build requirements
 
 - PHP 8.4 or newer, NTS or ZTS, with `phpize` and `php-config`.
 - A C compiler and `pkg-config`.
@@ -99,7 +110,7 @@ $ php --ri pixman
 pixman
 
 pixman support => enabled
-Version => 0.11.0
+Version => 0.12.0
 pixman headers => 0.46.4
 pixman library => 0.46.4
 ```
@@ -116,6 +127,7 @@ pixman library => 0.46.4
 - **Regions** (`pixman_region16/32/64f`): `new` gives uninitialised storage, a `*_init*` function initialises it, and `*_fini` releases it. Region16 keeps pixman's legacy `pixman_region_*` names.
 - **Glyph caches:** `pixman_glyph_cache_create()`. Keys and glyph handles are ints, and a handle the cache no longer holds is refused.
 - **Pixels cross as strings.** `pixman_image_create_bits()` copies the string you give it (or pixman allocates when you pass `null`), or uses an address you pass as an int (trusted, never freed by the binding). `pixman_image_get_data()` returns the bits address by default; `copy: true` returns a string copy. `pixman_fill()` and `pixman_blt()` work on strings in place, by reference.
+- **32-bit PHP** represents packed pixels with the high bit set as negative integers. For example, `unpack('N', hex2bin('ffffffff'))[1]` gives opaque white on both 32-bit and 64-bit PHP. A nonzero bits address may also be negative.
 - **Not bound:** `pixman_region_set_static_pointers`, which only exists to preserve the X server's ABI and would let a script corrupt every region in the process.
 
 ### Callbacks
@@ -128,10 +140,11 @@ pixman reports failure through return values, which come back as `false` or `nul
 
 ## Running the test suite
 
+Pest 5 runs against the loaded extension. The API coverage test uses `pkg-config` and the system pixman headers.
+
 ```bash
 composer install
 php -d memory_limit=128M vendor/bin/pest
-php -d memory_limit=256M tools/sweep.php   # crash sweep: every function, five argument sets, one process each
 ```
 
 ## Security

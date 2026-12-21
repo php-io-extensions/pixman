@@ -6,6 +6,12 @@ if (! extension_loaded('pixman')) {
     throw new RuntimeException('The pixman extension is not loaded; run ./install-macos.sh or ./install-debian-trixie.sh');
 }
 
+// Match unpack('V') on armhf, where a literal above INT32_MAX would be a float.
+function px_word(string $hex): int
+{
+    return unpack('N', hex2bin($hex))[1];
+}
+
 /** The 32-bit pixels of a 32 bpp bits image, row by row (stride is width × 4 for images pixman allocates). */
 function px_pixels(pixman_image $image): array
 {

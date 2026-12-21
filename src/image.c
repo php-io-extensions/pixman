@@ -144,13 +144,13 @@ static bool bits_size(zend_long format, zend_long w, zend_long h, zend_long stri
 {
 	uint64_t bpp = PIXMAN_FORMAT_BPP((uint32_t) format);
 	uint64_t row = ((uint64_t) w * bpp + 7) / 8;
-	if (stride <= 0 || stride % 4 != 0 || (uint64_t) stride < row) {
+	if (stride <= 0 || stride > INT32_MAX || stride % 4 != 0 || (uint64_t) stride < row) {
 		zend_argument_value_error(5, "must be a positive multiple of 4 of at least %" PRIu64 " bytes for this width and format", row);
 		return false;
 	}
 	uint64_t total = (uint64_t) stride * (uint64_t) h;
 	if (format == PIXMAN_yv12) {
-		total += 2 * ((uint64_t) (stride / 2) * (uint64_t) ((h + 1) / 2));
+		total += 2 * ((uint64_t) (stride / 2) * (((uint64_t) h + 1) / 2));
 	}
 	if (total > SIZE_MAX / 2) {
 		zend_argument_value_error(3, "is too large");
@@ -862,9 +862,9 @@ static bool rect_inside(size_t len, zend_long stride, zend_long bpp, zend_long x
 	if (w == 0 || h == 0) {
 		return true;
 	}
-	uint64_t row_end = (((uint64_t) (x + w) * (uint64_t) bpp + 31) / 32) * 4;
+	uint64_t row_end = ((((uint64_t) x + w) * (uint64_t) bpp + 31) / 32) * 4;
 	uint64_t row_bytes = (uint64_t) stride * 4;
-	if (row_end > row_bytes || (uint64_t) (y + h - 1) * row_bytes + row_end > len) {
+	if (row_end > row_bytes || ((uint64_t) y + h - 1) * row_bytes + row_end > len) {
 		zend_argument_value_error(arg_bits, "is too short for the rectangle at this stride and bpp");
 		return false;
 	}
@@ -897,7 +897,7 @@ ZEND_FUNCTION(pixman_fill)
 		zend_argument_type_error(1, "must be of type string, %s given", zend_zval_value_name(bits));
 		RETURN_THROWS();
 	}
-	if (!bpp_ok(bpp, 3) || !px_check_range(xor_, 0, UINT32_MAX, 8)
+	if (!bpp_ok(bpp, 3) || !px_check_range(xor_, PX_WORD_MIN, PX_WORD_MAX, 8)
 			|| !rect_inside(Z_STRLEN_P(bits), stride, bpp, x, y, w, h, 1, 2)) RETURN_THROWS();
 	SEPARATE_STRING(bits);
 	zend_string_forget_hash_val(Z_STR_P(bits));

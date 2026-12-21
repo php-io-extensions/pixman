@@ -37,15 +37,15 @@ it('adds traps and triangles, and composites them', function () use ($one): void
     expect(px_a8_sum($m2))->toBeGreaterThan(0);
 
     $dst = px_argb(4, 4);
-    pixman_composite_triangles(PIXMAN_OP_OVER, px_solid(0xffffffff), $dst, PIXMAN_a8, 0, 0, 0, 0, 1, [$tri]);
-    expect(px_pixels($dst)[0])->toBe(0xffffffff);
+    pixman_composite_triangles(PIXMAN_OP_OVER, px_solid(px_word('ffffffff')), $dst, PIXMAN_a8, 0, 0, 0, 0, 1, [$tri]);
+    expect(px_pixels($dst)[0])->toBe(px_word('ffffffff'));
 
     $dst2 = px_argb(4, 4);
     $trapz = new pixman_trapezoid(0, 4 * $one,
         new pixman_line_fixed(new pixman_point_fixed(0, 0), new pixman_point_fixed(0, 4 * $one)),
         new pixman_line_fixed(new pixman_point_fixed($one, 0), new pixman_point_fixed($one, 4 * $one)));
-    pixman_composite_trapezoids(PIXMAN_OP_SRC, px_solid(0xff00ff00), $dst2, PIXMAN_a8, 0, 0, 0, 0, 1, [$trapz]);
-    expect(px_pixels($dst2)[0])->toBe(0xff00ff00)
+    pixman_composite_trapezoids(PIXMAN_OP_SRC, px_solid(px_word('ff00ff00')), $dst2, PIXMAN_a8, 0, 0, 0, 0, 1, [$trapz]);
+    expect(px_pixels($dst2)[0])->toBe(px_word('ff00ff00'))
         ->and(px_pixels($dst2)[1])->toBe(0)
         ->and(fn () => pixman_composite_trapezoids(PIXMAN_OP_SRC, px_solid(0), $dst2, PIXMAN_a8r8g8b8, 0, 0, 0, 0, 0, []))->toThrow(ValueError::class);
 });
@@ -76,7 +76,7 @@ it('initialises, steps and rasterises edges', function () use ($one): void {
         ->and(fn () => pixman_edge_step(new pixman_edge(dx: 1), 1))->toThrow(ValueError::class, 'dy 0')
         ->and(fn () => pixman_edge_step(new pixman_edge(), -1))->toThrow(ValueError::class, 'dy 0')
         ->and(fn () => pixman_edge_init(new pixman_edge(), 8, 0, 0, $one, 0, $one))->toThrow(ValueError::class, 'cannot initialise')
-        ->and(fn () => pixman_edge_init(new pixman_edge(), 8, 0, 0x7fffffff, 0, -0x80000000, $one))->toThrow(ValueError::class, 'cannot initialise');
+        ->and(fn () => pixman_edge_init(new pixman_edge(), 8, 0, 0x7fffffff, 0, -0x7fffffff - 1, $one))->toThrow(ValueError::class, 'cannot initialise');
 });
 
 it('takes a trap, trapezoid or triangle array as a string of the C structs too, read in place', function () use ($one): void {
@@ -104,8 +104,8 @@ it('takes a trap, trapezoid or triangle array as a string of the C structs too, 
         ->and(px_a8_sum($byString))->toBe(8 * 255);
 
     $dst = px_argb(4, 4);
-    pixman_composite_trapezoids(PIXMAN_OP_SRC, px_solid(0xff00ff00), $dst, PIXMAN_a8, 0, 0, 0, 0, 1, $trapezoids);
-    expect(px_pixels($dst))->toBe([0xff00ff00, 0xff00ff00, 0, 0, 0xff00ff00, 0xff00ff00, 0, 0, 0xff00ff00, 0xff00ff00, 0, 0, 0xff00ff00, 0xff00ff00, 0, 0]);
+    pixman_composite_trapezoids(PIXMAN_OP_SRC, px_solid(px_word('ff00ff00')), $dst, PIXMAN_a8, 0, 0, 0, 0, 1, $trapezoids);
+    expect(px_pixels($dst))->toBe([px_word('ff00ff00'), px_word('ff00ff00'), 0, 0, px_word('ff00ff00'), px_word('ff00ff00'), 0, 0, px_word('ff00ff00'), px_word('ff00ff00'), 0, 0, px_word('ff00ff00'), px_word('ff00ff00'), 0, 0]);
 
     // the upper-left half of a 4 x 4 square, and a second triangle that is not read
     $triangle = new pixman_triangle(new pixman_point_fixed(0, 0), new pixman_point_fixed(4 * $one, 0), new pixman_point_fixed(0, 4 * $one));
@@ -118,10 +118,10 @@ it('takes a trap, trapezoid or triangle array as a string of the C structs too, 
 
     $byObjects = px_argb(4, 4);
     $byString = px_argb(4, 4);
-    pixman_composite_triangles(PIXMAN_OP_OVER, px_solid(0xffffffff), $byObjects, PIXMAN_a8, 0, 0, 0, 0, 1, [$triangle]);
-    pixman_composite_triangles(PIXMAN_OP_OVER, px_solid(0xffffffff), $byString, PIXMAN_a8, 0, 0, 0, 0, 1, $triangles);
+    pixman_composite_triangles(PIXMAN_OP_OVER, px_solid(px_word('ffffffff')), $byObjects, PIXMAN_a8, 0, 0, 0, 0, 1, [$triangle]);
+    pixman_composite_triangles(PIXMAN_OP_OVER, px_solid(px_word('ffffffff')), $byString, PIXMAN_a8, 0, 0, 0, 0, 1, $triangles);
     expect(px_pixels($byString))->toBe(px_pixels($byObjects))
-        ->and(px_pixels($byString)[0])->toBe(0xffffffff)
+        ->and(px_pixels($byString)[0])->toBe(px_word('ffffffff'))
         ->and(px_pixels($byString)[15])->toBe(0);
 
     // two triangles' worth is all the string holds: three is refused by the count

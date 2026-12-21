@@ -6,4 +6,4 @@
 4. **The stub is the declaration.** Every `ZEND_FUNCTION` is written out by hand, never made by a macro; shared parsing goes through static helpers.
 5. **Pixel memory crosses as strings**, copied in and out. pixman never sees PHP string memory it could keep.
 6. **Build.** `./install-macos.sh` into Homebrew `php@8.4` and `php@8.4-zts` (`zhp`). Pest: `php -d memory_limit=128M vendor/bin/pest` on both builds. Gate a commit on the suite's exit code.
-7. **Version** is `PHP_PIXMAN_VERSION` in `php_pixman.h`: 0.11.0, venusian/framework's 0.x line. `os-families`: linux, darwin.
+7. **Version** is `PHP_PIXMAN_VERSION` in `php_pixman.h`: 0.12.0, venusian/framework's 0.x line. `os-families`: linux, darwin.

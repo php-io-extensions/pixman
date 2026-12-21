@@ -34,7 +34,7 @@ function pixman_region_contains_point(pixman_region16 $region, int $x, int $y, ?
 
 function pixman_region_contains_rectangle(pixman_region16 $region, pixman_box16 $prect): int {}
 
-#if PX_PIXMAN_0_46
+#if PX_PIXMAN_0_44
 function pixman_region_empty(pixman_region16 $region): bool {}
 #endif
 

@@ -5,7 +5,7 @@ PHP_ARG_ENABLE([pixman],
 
 if test "$PHP_PIXMAN" != "no"; then
   dnl The system's pixman, the one its cairo links. 0.42.2 (Ubuntu 24.04) is the floor; the
-  dnl region64f functions, pixman_region_empty, pixman_region32_empty,
+  dnl region and region32 empty checks arrived in 0.44. The region64f functions,
   dnl pixman_image_composite64f and pixman_image_set_clip_region64f came in 0.46.0 and are
   dnl registered only when the pixman built against has them.
   PKG_CHECK_MODULES([PIXMAN], [pixman-1 >= 0.42.2])

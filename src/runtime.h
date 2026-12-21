@@ -6,12 +6,23 @@
 #ifndef PIXMAN_RUNTIME_H
 #define PIXMAN_RUNTIME_H
 
+#include <stddef.h>
 #include "php.h"
 #include "pixman.h"
 
-/* What pixman 0.42.2 lacks and 0.46.0 has: the 64-bit float regions, pixman_region_empty,
- * pixman_region32_empty and the PIXMAN_a16b16g16r16 and PIXMAN_r8g8b8_sRGB formats. */
+/* Region emptiness checks appeared before floating-point regions. */
+#define PX_PIXMAN_0_44 (PIXMAN_VERSION >= PIXMAN_VERSION_ENCODE(0, 44, 0))
 #define PX_PIXMAN_0_46 (PIXMAN_VERSION >= PIXMAN_VERSION_ENCODE(0, 46, 0))
+
+/* A packed pixel uses all 32 bits, including the sign bit on 32-bit PHP.
+ * Dimensions are still non-negative on every platform. */
+#if SIZEOF_ZEND_LONG == 4
+# define PX_WORD_MIN INT32_MIN
+# define PX_WORD_MAX INT32_MAX
+#else
+# define PX_WORD_MIN 0
+# define PX_WORD_MAX ((zend_long) UINT32_MAX)
+#endif
 
 /* ---- value structs ---------------------------------------------------- */
 
@@ -102,13 +113,13 @@ typedef struct {
 
 extern zend_class_entry *px_image_ce, *px_region16_ce, *px_region32_ce, *px_region64f_ce, *px_glyph_cache_ce;
 
-static inline px_image_obj *px_image_from(zend_object *o) { return (px_image_obj *) ((char *) o - XtOffsetOf(px_image_obj, std)); }
-static inline px_region16_obj *px_region16_from(zend_object *o) { return (px_region16_obj *) ((char *) o - XtOffsetOf(px_region16_obj, std)); }
-static inline px_region32_obj *px_region32_from(zend_object *o) { return (px_region32_obj *) ((char *) o - XtOffsetOf(px_region32_obj, std)); }
+static inline px_image_obj *px_image_from(zend_object *o) { return (px_image_obj *) ((char *) o - offsetof(px_image_obj, std)); }
+static inline px_region16_obj *px_region16_from(zend_object *o) { return (px_region16_obj *) ((char *) o - offsetof(px_region16_obj, std)); }
+static inline px_region32_obj *px_region32_from(zend_object *o) { return (px_region32_obj *) ((char *) o - offsetof(px_region32_obj, std)); }
 #if PX_PIXMAN_0_46
-static inline px_region64f_obj *px_region64f_from(zend_object *o) { return (px_region64f_obj *) ((char *) o - XtOffsetOf(px_region64f_obj, std)); }
+static inline px_region64f_obj *px_region64f_from(zend_object *o) { return (px_region64f_obj *) ((char *) o - offsetof(px_region64f_obj, std)); }
 #endif
-static inline px_glyph_cache_obj *px_glyph_cache_from(zend_object *o) { return (px_glyph_cache_obj *) ((char *) o - XtOffsetOf(px_glyph_cache_obj, std)); }
+static inline px_glyph_cache_obj *px_glyph_cache_from(zend_object *o) { return (px_glyph_cache_obj *) ((char *) o - offsetof(px_glyph_cache_obj, std)); }
 
 /* The live pixman image of an argument, or NULL with ValueError thrown (released). A null zval gives NULL without error. */
 pixman_image_t *px_image_arg(zval *zv, uint32_t arg_num);

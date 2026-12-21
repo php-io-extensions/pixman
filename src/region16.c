@@ -12,7 +12,7 @@
 #include "../stubs/pixman_region16_arginfo.h"
 
 /* Width and height are C `unsigned int`. */
-static bool ext(zend_long v, uint32_t arg) { return px_check_range(v, 0, UINT32_MAX, arg); }
+static bool ext(zend_long v, uint32_t arg) { return px_check_range(v, 0, PX_WORD_MAX, arg); }
 static bool pos(zend_long v, uint32_t arg) { return px_check_range(v, INT_MIN, INT_MAX, arg); }
 
 ZEND_FUNCTION(pixman_region_init)
@@ -243,7 +243,7 @@ ZEND_FUNCTION(pixman_region_contains_rectangle)
 	RETURN_LONG(pixman_region_contains_rectangle(region, &box));
 }
 
-#if PX_PIXMAN_0_46
+#if PX_PIXMAN_0_44
 ZEND_FUNCTION(pixman_region_empty)
 {
 	zval *r;

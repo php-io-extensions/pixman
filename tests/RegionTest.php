@@ -71,7 +71,7 @@ it('builds a region from an a1 image', function (): void {
     expect(pixman_region32_n_rects($r))->toBe(2);
 
     $r2 = new pixman_region32();
-    pixman_region32_init_from_image($r2, px_argb(2, 2));
+    pixman_region32_init_from_image($r2, pixman_image_create_bits(PIXMAN_a1, 4, 2, null, 0));
     expect(pixman_region32_not_empty($r2))->toBeFalse();
 });
 
@@ -101,7 +101,7 @@ it('binds region16 under the legacy names, with compute_composite_region', funct
         ->and(pixman_region_extents($out)->x2)->toBe(5);
 });
 
-it('binds what pixman 0.46.0 added: region64f with its float variants, and the empty checks', function (): void {
+it('checks cleared and newly initialised regions for emptiness', function (): void {
     $cleared = new pixman_region32();
     pixman_region32_init_rect($cleared, 0, 0, 1, 1);
     pixman_region32_clear($cleared);
@@ -109,7 +109,9 @@ it('binds what pixman 0.46.0 added: region64f with its float variants, and the e
     pixman_region_init($cleared16);
     expect(pixman_region32_empty($cleared))->toBeTrue()
         ->and(pixman_region_empty($cleared16))->toBeTrue();
+})->skip(fn (): bool => PIXMAN_VERSION < 4400, 'region empty checks require pixman 0.44');
 
+it('translates and intersects floating-point regions', function (): void {
     $r = new pixman_region64f();
     pixman_region64f_init_rectf($r, 0.5, 0.5, 2.0, 2.0);
     expect(pixman_region64f_extents($r)->x1)->toBe(0.5)
@@ -120,4 +122,4 @@ it('binds what pixman 0.46.0 added: region64f with its float variants, and the e
     expect(pixman_region64f_union_rectf($o, $r, 10.0, 10.0, 1.0, 1.0))->toBeTrue()
         ->and(pixman_region64f_intersect_rectf($o, $o, 0.0, 0.0, 5.0, 5.0))->toBeTrue()
         ->and(pixman_region64f_extents($o)->x1)->toBe(1.5);
-})->skip(fn (): bool => pixman_version() < 4600, 'the system pixman is older than 0.46.0, which added these');
+})->skip(fn (): bool => PIXMAN_VERSION < 4600, 'the system pixman is older than 0.46.0, which added these');
